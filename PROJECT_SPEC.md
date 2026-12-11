@@ -4,12 +4,11 @@
 
 ## Character, visitor, and smallest useful product
 
-- Site title and fictional character: TODO
-- Character is original / existing; source and planned credit if existing: TODO
-- Intended visitor and problem/interest: TODO
-- User story (“As a ..., I want ..., so that ...”): TODO
-- MVP — the smallest useful version: TODO
-- What I will postpone/exclude: TODO
+## Character & Site Identity
+- **Character / Site Title:** Vinny — Classroom & Study Hall Incident Log
+- **Character Origin & Credits:** Original character ("Vinny" from the unpublished manuscript *Bethel Boys*, created by Thomas Wood). No third-party copyrighted character assets used.
+- **Intended Visitor:** Readers and visitors exploring Vinny's personality, school-day mishaps, and interactive activity tracker.
+- **Site Purpose:** Present a three-page character showcase featuring Vinny's profile, backstory highlights, and an interactive log where visitors can filter and track his classic classroom distractions.
 
 ## Exactly three pages — content and navigation plan
 
@@ -17,9 +16,16 @@ Describe planned content only. Keep the HTML placeholders unchanged apart from a
 
 | File | Required purpose | My planned content |
 | --- | --- | --- |
-| `index.html` | Home and character profile | TODO: introduction, useful character facts, and the planned meaningful image/alternative/credit |
-| `story.html` | Story/world; gallery optional | TODO: story structure; optional gallery ideas/captions/alternatives/credits if useful |
-| `interactive.html` | One coherent Activity/Mission Finder form | TODO: how nickname and title query serve this character's visitor |
+| ## Site Map & Page Roles
+1. **`index.html` (Home / Profile):**
+   - Introduces Vinny, his personality traits (dozing off in class, speaking out at the worst moments, loud snacking), and quick character stats.
+   - Includes a clear navigation bar linking to all three pages and a direct call-to-action button leading to `interactive.html`.
+2. **`story.html` (Story & Moments Gallery):**
+   - Highlights Vinny's world, background context, and visual cards/scenes illustrating his everyday school-day habits.
+   - Includes captions, alt text for all images, and consistent header/footer navigation.
+3. **`interactive.html` (Interactive Activity & Incident Finder):**
+   - Contains the interactive JavaScript application powered by `js/script.js`.
+   - Lets visitors enter a nickname, filter Vinny's three starter records by keyword, view total minutes logged, and see clear empty-state/validation messages.
 
 Plan at least one meaningful image for the completed site; no image download or implementation is required this week. A complete gallery is optional.
 
@@ -39,9 +45,15 @@ Plan your own thematic values. Keep `title` and `topic` as strings and `minutes`
 
 | Record | title (string) | topic (string) | minutes (number) |
 | --- | --- | --- | --- |
-| 1 | TODO | TODO | TODO |
-| 2 | TODO | TODO | TODO |
-| 3 | TODO | TODO | TODO |
+| ## Data Model & Starter Records
+Each record in `js/script.js` follows a consistent object shape:
+- `title` (string): Short description of Vinny's classroom/school activity
+- `minutes` (number): Duration of the incident in minutes
+
+### Starter Records (3 Minimum)
+1. **Falling Asleep in Back-Row History Class** (`minutes: 40`)
+2. **Interrupting Assembly at the Worst Moment** (`minutes: 15`)
+3. **Chewing Loudly During Silent Study Hall** (`minutes: 25`)
 
 - Exact one-match query and expected title/count: TODO
 - Exact multiple-match query and expected titles/count: TODO
@@ -53,20 +65,18 @@ Plan a **required fictional nickname** and an **optional title query** together.
 
 | Starting condition/action | Required future behavior | My planned wording/element/function names |
 | --- | --- | --- |
-| Initial page | All three records and count 3; no personalized greeting yet | TODO |
-| Empty or spaces-only nickname, even after a valid submission | Clear old personalized greeting, show helpful feedback, restore all three/count 3, and do not run query search | TODO |
-| Valid nickname with surrounding spaces | Use the trimmed nickname as safe literal greeting text; apply current query | TODO |
-| Valid nickname plus a matching query | Show only matching records and their count | TODO |
-| Valid nickname plus no-match query | Remove old rows, show zero count and useful recovery feedback | TODO |
-| Valid nickname plus empty/spaces-only query | Return/render all three records in a new array | TODO |
-| Repeated submit or Enter | Prevent default navigation; read current values; replace prior rows; preserve source | TODO |
-
-- Planned parameterized search name/parameters/return: TODO
-- Search pattern: trim/lowercase query, compare lowercased `title.includes(...)`, explicit `for...of`/`push`, new returned array, no source mutation or DOM updates inside search.
-- Planned renderer name/parameter: TODO
-- Render pattern: clear once before loop, create fresh elements, set `textContent`, append, count supplied results, polite/no-match feedback.
-- Planned submit handler and current-value flow: TODO
-- Explicit Clear button: optional and ungraded; it is not part of this required preparation contract.
+## Interactive Features & Validation Rules (`interactive.html`)
+- **Visitor Nickname Form:**
+  - Accepts a visitor nickname via a text `<input>` with a proper `<label>`.
+  - Trims leading/trailing whitespace (`nickname.trim()`).
+  - **Validation:** If the trimmed input is empty, displays an inline error message prompting the visitor to enter a valid nickname (no `alert()` popups).
+  - **Success:** Displays a personalized greeting (e.g., *"Welcome, [Nickname] — viewing Vinny's log"*) on the page.
+- **Live Keyword Filter (`title` search):**
+  - Filters the displayed records case-insensitively as the visitor types or submits a search term.
+  - Updates the visible list and total minutes summary dynamically.
+  - **Empty State:** If zero records match the search query, displays a clear message (*"No matching incidents found for that search."*) instead of a blank screen.
+- **Reset / Show All Control:**
+  - Restores all 3 starter records and clears the search filter cleanly.
 
 ## Observable acceptance criteria
 
@@ -83,8 +93,18 @@ These supplied baseline criteria are the common target. Customize the content/da
 
 ## Scope boundaries and unresolved question
 
-- Features deliberately excluded: TODO
-- One question for instructor review: TODO
+## Interactive Features & Validation Rules (`interactive.html`)
+- **Visitor Nickname Form:**
+  - Accepts a visitor nickname via a text `<input>` with a proper `<label>`.
+  - Trims leading/trailing whitespace (`nickname.trim()`).
+  - **Validation:** If the trimmed input is empty, displays an inline error message prompting the visitor to enter a valid nickname (no `alert()` popups).
+  - **Success:** Displays a personalized greeting (e.g., *"Welcome, [Nickname] — viewing Vinny's log"*) on the page.
+- **Live Keyword Filter (`title` search):**
+  - Filters the displayed records case-insensitively as the visitor types or submits a search term.
+  - Updates the visible list and total minutes summary dynamically.
+  - **Empty State:** If zero records match the search query, displays a clear message (*"No matching incidents found for that search."*) instead of a blank screen.
+- **Reset / Show All Control:**
+  - Restores all 3 starter records and clears the search filter cleanly.
 
 No functional implementation or live deployment is due in Week 7. APIs, storage, backend/accounts/payments/frameworks and new packages are outside the required scope. Week 8 deadline, final rubric, and defense logistics are to be announced.
 
