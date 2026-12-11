@@ -55,7 +55,7 @@ Plan your own thematic values. Keep `title` and `topic` as strings and `minutes`
 
 ### Starter Records (3 Minimum)
 
-1. **Falling Asleep in Front-Row during Class** (`minutes: 40`)
+1. **Falling Asleep in Front-Row During Class** (`minutes: 40`)
 2. **Interrupting Assembly at the Worst Moment** (`minutes: 15`)
 3. **Chewing Loudly During Silent Study Hall** (`minutes: 25`)
 
