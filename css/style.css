@@ -1,1 +1,56 @@
 /* Shared character-site stylesheet. Implementation pending for Week 8. */
+:root {
+    --bg-surface: #121212;
+    --bg-elevated: #1c1c1c;
+    --text-main: #f5f5f5;
+    --accent-pink: #e58ca3;
+    --border-subtle: #2e2e2e;
+}
+
+*.
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+ 
+header {
+    background-color: var(--bg-surface);
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 0.75rem 1rem;
+}
+
+nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+nav a {
+    display: inline-block;
+    color: var(--text-main);
+    text-decoration: none;
+    padding: 0.45rem 0.65rem;
+    border-radius: 6px;
+    font-weight: 500;
+}
+
+nav a:hover,
+nav a:focus-visible {
+    color: var(--accent-pink);
+    background-color: var(--bg-elevated);
+}
+
+nav a:focus-visible {
+    outline: 2px solid var(--accent-pink);
+    outline-offset: 2px;
+}
+
+nav a[aria-current="page"] {
+    color: var(--accent-pink);
+    background-color: var(--bg-elevated);
+    font-weight: 700;
+    border-bottom: 2px solid var(--accent-pink);
+}
