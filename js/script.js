@@ -42,3 +42,37 @@ function filterActivitiesByTitle(activities, rawQuery) {
 
     return matches;
 }
+
+function renderActivities(activitiesToRender) {
+  const resultsList = document.getElementById("results-list");
+  const resultCount = document.getElementById("result-count");
+
+  if (!resultsList || !resultCount) {
+    return;
+  }
+
+  resultsList.replaceChildren();
+
+  const count = activitiesToRender.length;
+  resultCount.textContent = count === 1 ? "Showing 1 activity" : `Showing ${count} activities`;
+
+  for (let i = 0; i < activitiesToRender.length; i += 1) {
+    const item = activitiesToRender[i];
+
+    const listItem = document.createElement("li");
+
+    const titleEl = document.createElement("h2");
+    titleEl.textContent = item.title;
+
+    const metaEl = document.createElement("p");
+    metaEl.textContent = `${item.category} | ${item.location} | ${item.status}`;
+
+    const summaryEl = document.createElement("p");
+    summaryEl.textContent = item.summary;
+
+    listItem.append(titleEl, metaEl, summaryEl);
+    resultsList.appendChild(listItem);
+  }
+}
+
+renderActivities(VINNY_ACTIVITIES);

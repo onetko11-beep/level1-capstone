@@ -18,11 +18,28 @@
   </nav>
   </header>
   <main>
-  <h1>Character Activity/Mission Finder</h1>
-  <p>Implementation pending for Week 8. Week 7 contains the specification, test plan, build plan, and placeholder files only.</p>
+  <h1>Character Activity &amp; Mission Finder</h1>
+
+  <form id="finder-form" novalidate>
+    <div>
+      <label for="nickname-input">Nickname (required)</label>
+      <input id="nickname-input" name="nickname" type="text" required>
+    </div>
+    <div>
+      <label for="query-input">Title keyword</label>
+      <input id="query-input" name="query" type="text" placeholder="e.g., Class">
+    </div>
+    <button type="submit">Search</button>
+  </form>
+
+  <p id="greeting-message" aria-live="polite"></p>
+  <p id="feedback-message" aria-live="polite"></p>
+  <p id="result-count" aria-live="polite"></p>
+
+  <ul id="results-list"></ul>
   </main>
   <footer>
-    <p>&copy: 2026 Thomas Wood &middot; Image credits and project info on the <a href="./story.html">Story</a> page.</p>
+    <p>&copy; 2026 Thomas Wood &middot; Image credits and project info on the <a href="./story.html">Story</a> page.</p>
   </footer>
 </body>
 </html>
