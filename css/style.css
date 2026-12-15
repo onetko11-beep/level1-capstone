@@ -92,6 +92,22 @@ nav a[aria-current="page"] {
     border-radius: 10px;
     border: 2px solid #e58ca3;
     box-shadow: 0 12px 28px rgb(0 0 0 / 0.35);
+
+    .story-container (
+        max-width: 65ch;
+        margin: 2rem auto;
+        padding: 0 1.25rem;
+    )
+
+    .story-container h2 {
+        color: #e58ca3;
+        margin-bottom: 1.25rem;
+    }
+    
+    .story-container p {
+        line-height: 1.75;
+        margin-bottom: 1.4rem;
+    }
 }
 
 @media (max-width: 800px) {
@@ -112,3 +128,163 @@ body {
     color: #e6e6e6;
 }
 
+.site-footer {
+    margin-top: 3rem;
+    padding: 1.5rem 0;
+    border-top: 1px solid #2a2a2a;
+    color: #b8b8b8;
+    font-size: 0.9rem;
+}
+
+.site-footer a {
+    color: #e58ca3;
+    text-decoration: none;
+}
+
+.site-footer a:hover {
+    text-decoration: underline;
+}
+
+main {
+    max-width: 720px;
+    margin: 2rem auto;
+    padding: 0 1.25rem;
+}
+
+#finder-form {
+    display: grid;
+    gap: 1rem;
+    background-color: #1a1a1a;
+    border: 1px solid #2e2e2e;
+    border-radius: 8px;
+    padding: 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+#finder-form label {
+    display: block;
+    margin-botom: 0.35rem;
+    font-weight: 600;
+}
+
+#finder-form input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.6rem 0.75rem;
+    border-radius: 6px;
+    border: 1px solid #3c3c3c;
+    background-color: #121212;
+    color: #f2f2f2;
+    font-size: 1rem;
+}
+
+#finder-form input:focus {
+    outline: 2px solid #e58ca3;
+    outline-offset: 1px;
+}
+
+#finder-form button[type="submit"]{
+    justify-self: start;
+    padding: 0.6rem 1.25rem;
+    border: none;
+    border-radius: 6px;
+    background-color: #e58ca3;
+    color: #121212;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#finder-form button[type="submit"]:hover {
+    opacity: 0:9;
+}
+
+#greeting-message {
+    color: #e58ca3;
+    font-weight: 600;
+    margin: 0.5 0 0.25rem;
+}
+
+#feedback-message {
+    color: #e58ca3;
+    margin: 0.25 0;
+}
+
+#result-count {
+    color: #b8b8b8;
+    margin: 0.25rem;
+}
+
+#results-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 1rem;
+}
+
+#results-list h2 {
+    margin: 0 0 0.35rem;
+    color: #e58ca3;
+    font-size: 1.2rem;
+}
+
+#results-list p {
+    margin: 0.3rem 0;
+    line-height: 1.5;
+}
+
+#finder-form button[type="button"] {
+    margin-left: 0.5rem;
+    padding: 0.55rem 1rem;
+    border-radius: 6px;
+    border: 1px solid #3c3c3c;
+    background-color: 1a1a1a;
+    color: #f2f2f2;
+    cursor: pointer;
+}
+
+#finder-form button[type="button"]:hover {
+    border-color: #e58ca3;
+    color: e58ca3;
+}
+
+#results-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 1.25rem;
+    display: grid;
+    gap: 1rem;
+}
+
+#results-list li {
+    background-color: #1a1a1a;
+    border: 1px solid #2e2e2e;
+    border-left: 4px solid #e58ca3;
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+}
+
+#results-list h2 {
+    margin: 0 0 0.35;
+    color: #e58ca3;
+}
+
+#results-list p {
+    margin: 0.25rem 0;
+}
+
+#reset-button {
+  margin-left: 0.5rem;
+  padding: 0.6rem 1.25rem;
+  border-radius: 6px;
+  border: 1px solid #3c3c3c;
+  background-color: #1a1a1a;
+  color: #f2f2f2;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#reset-button:hover {
+  border-color: #e58ca3;
+  color: #e58ca3;
+}

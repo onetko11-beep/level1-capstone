@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Character interaction — pending</title>
+  <title>What's Vinny Gonna Do Today?</title>
   <link rel="stylesheet" href="./css/style.css" />
   <script src="./js/script.js" type="text/javascript" defer></script>
 </head>
@@ -29,7 +29,11 @@
       <label for="query-input">Title keyword</label>
       <input id="query-input" name="query" type="text" placeholder="e.g., Class">
     </div>
+    <div>
     <button type="submit">Search</button>
+    <button type="button" id="reset-button">Reset</button>
+
+    </div>
   </form>
 
   <p id="greeting-message" aria-live="polite"></p>
@@ -38,7 +42,7 @@
 
   <ul id="results-list"></ul>
   </main>
-  <footer>
+ <footer class="site-footer">
     <p>&copy; 2026 Thomas Wood &middot; Image credits and project info on the <a href="./story.html">Story</a> page.</p>
   </footer>
 </body>
