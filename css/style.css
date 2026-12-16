@@ -55,6 +55,56 @@ nav a[aria-current="page"] {
     border-bottom: 2px solid var(--accent-pink);
 }
 
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+}
+
+nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 05rem;
+}
+
+.top-left-avatar {
+    width: 88px;
+    height: 64px;
+    border-radius: 8px;
+    object-fit: cover;
+    border: 2px solid var(--accent-pink);
+    flex-shrink: 0;
+}
+
+.home-action {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+}
+
+.btn-primary,
+.btn-secondary {
+    display: inline-block;
+    padding: 0.6rem 1.1rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.btn-primary{
+    background-color: var(--accent-pink);
+    color: var(--bg-surface);
+}
+
+.btn-secondary {
+    border: 1px solid var(--accent-pink);
+    color: var(--accent-pink);
+}
+
+
+
 .story-layout {
     max-width: 1200px;
     margin: 0 auto;
@@ -92,23 +142,24 @@ nav a[aria-current="page"] {
     border-radius: 10px;
     border: 2px solid #e58ca3;
     box-shadow: 0 12px 28px rgb(0 0 0 / 0.35);
+    }
 
-    .story-container (
-        max-width: 65ch;
-        margin: 2rem auto;
-        padding: 0 1.25rem;
-    )
+.story-container {
+     max-width: 65ch;
+    margin: 2rem auto;
+    padding: 0 1.25rem;
+    }
 
-    .story-container h2 {
-        color: #e58ca3;
-        margin-bottom: 1.25rem;
+.story-container h2 {
+    color: #e58ca3;
+    margin-bottom: 1.25rem;
     }
     
-    .story-container p {
-        line-height: 1.75;
-        margin-bottom: 1.4rem;
+.story-container p {
+line-height: 1.75;
+margin-bottom: 1.4rem;
     }
-}
+
 
 @media (max-width: 800px) {
     .story-hero-row {
@@ -163,7 +214,7 @@ main {
 
 #finder-form label {
     display: block;
-    margin-botom: 0.35rem;
+    margin-bottom: 0.35rem;
     font-weight: 600;
 }
 
@@ -195,18 +246,18 @@ main {
 }
 
 #finder-form button[type="submit"]:hover {
-    opacity: 0:9;
+    opacity: 0.9;
 }
 
 #greeting-message {
     color: #e58ca3;
     font-weight: 600;
-    margin: 0.5 0 0.25rem;
+    margin: 0.5rem 0 0.25rem;
 }
 
 #feedback-message {
     color: #e58ca3;
-    margin: 0.25 0;
+    margin: 0.25rem 0;
 }
 
 #result-count {
@@ -238,14 +289,14 @@ main {
     padding: 0.55rem 1rem;
     border-radius: 6px;
     border: 1px solid #3c3c3c;
-    background-color: 1a1a1a;
+    background-color: #1a1a1a;
     color: #f2f2f2;
     cursor: pointer;
 }
 
 #finder-form button[type="button"]:hover {
     border-color: #e58ca3;
-    color: e58ca3;
+    color: #e58ca3;
 }
 
 #results-list {
@@ -265,7 +316,7 @@ main {
 }
 
 #results-list h2 {
-    margin: 0 0 0.35;
+    margin: 0 0 0.35rem;
     color: #e58ca3;
 }
 
@@ -287,4 +338,14 @@ main {
 #reset-button:hover {
   border-color: #e58ca3;
   color: #e58ca3;
+}
+
+#vinny-quote-output {
+    margin-top: 1rem;
+    padding: 0.75 1rem;
+    background-color: var(--bg-elevated);
+    border-left: 3px solid var(--accent-pink);
+    border-radius: 6px;
+    color: var(--text-main);
+    font-style: italic;
 }

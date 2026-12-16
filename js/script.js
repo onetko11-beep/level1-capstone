@@ -29,13 +29,13 @@ const VINNY_ACTIVITIES = [
 
 function filterActivitiesByTitle(activities, rawQuery) {
     const normalizedQuery = String(rawQuery ?? "").trim().toLowerCase();
-    const matches =[];
+    const matches = [];
 
     for (let i = 0; i < activities.length; i += 1) {
         const activity = activities[i];
         const normalizedTitle = activity.title.trim().toLowerCase();
 
-        if (normalizedQuery ==="" || normalizedTitle.includes(normalizedQuery)) {
+        if (normalizedQuery === "" || normalizedTitle.includes(normalizedQuery)) {
             matches.push(activity);
         }
     }
@@ -83,39 +83,79 @@ const queryInput = document.getElementById("query-input");
 const greetingEl = document.getElementById("greeting-message");
 const feedbackEl = document.getElementById("feedback-message");
 
+function handleFinderSubmit(event) {
+  event.preventDefault();
+
+  const nickname = nicknameInput.value.trim();
+  if (!nickname) {
+    feedbackEl.textContent = "Please enter a nickname before searching.";
+    greetingEl.textContent = "";
+    nicknameInput.focus();
+    return;
+  }
+
+  feedbackEl.textContent = "";
+  greetingEl.textContent = `Welcome, ${nickname} — here is what Vinny is up to:`;
+
+  const filtered = filterActivitiesByTitle(VINNY_ACTIVITIES, queryInput.value);
+  renderActivities(filtered);
+}
+
 if (finderForm && nicknameInput && queryInput && greetingEl && feedbackEl) {
-  finderForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-
-    const nickname = nicknameInput.value.trim();
-    if (!nickname) {
-      feedbackEl.textContent = "Please enter a nickname before searching.";
-      greetingEl.textContent = "";
-      nicknameInput.focus();
-      return;
-    }
-
-    feedbackEl.textContent = "";
-    greetingEl.textContent = `Welcome, ${nickname}—here is what Vinny is up to:`;
-
-    const filtered = filterActivitiesByTitle(VINNY_ACTIVITIES, queryInput.value);
-    renderActivities(filtered);
-  });
+  finderForm.addEventListener("submit", handleFinderSubmit);
 }
 
 const resetBtn = document.getElementById("reset-button");
 
-if (resetBtn && queryInput && feedbackEl && greetingEl && nicknameInput) {
-  resetBtn.addEventListener("click", () => {
-    queryInput.value = "";
-    feedbackEl.textContent = "";
-    renderActivities(VINNY_ACTIVITIES);
+function handleResetClick() {
+  queryInput.value = "";
+  feedbackEl.textContent = "";
+  renderActivities(VINNY_ACTIVITIES);
 
-    const nickname = nicknameInput.value.trim();
-    greetingEl.textContent = nickname
-      ? `Welcome, ${nickname}-here is what Vinny is up to:`
-      : "";
-
-  });
+  const nickname = nicknameInput.value.trim();
+  greetingEl.textContent = nickname
+    ? `Welcome, ${nickname} — here is what Vinny is up to:`
+    : "";
 }
 
+if (resetBtn && queryInput && feedbackEl && greetingEl && nicknameInput) {
+  resetBtn.addEventListener("click", handleResetClick);
+}
+
+const VINNY_QUOTES = [
+  "Six-foot-seven casts a big shadow",
+  "I'm not interrupting I'm editing the conversation",
+  "Pass the coffee and I'll tell you what really happened",
+];
+
+let lastVinnyQuoteIndex = -1;
+
+function pickNextVinnyQuoteIndex() {
+  if (VINNY_QUOTES.length <= 1) {
+    return 0;
+  }
+
+let nextIndex = Math.floor(Math.random() * VINNY_QUOTES.length);
+while (nextIndex === lastVinnyQuoteIndex){
+  nextIndex = Math.floor(Math.random() * VINNY_QUOTES.length);
+}
+return nextIndex;
+}
+
+function handleRandomQuoteClick() {
+  const quoteOutputEl = document.getElementById("vinny-quote-output");
+  if (!quoteOutputEl) {
+    return;
+  }
+
+  const nextIndex = pickNextVinnyQuoteIndex();
+  lastVinnyQuoteIndex = nextIndex;
+  quoteOutputEl.textContent = `"${VINNY_QUOTES[nextIndex]}"`;
+}
+
+const quoteBtn = document.getElementById("vinny-quote-button");
+const quoteOutput = document.getElementById("vinny-quote-output");
+
+if (quoteBtn && quoteOutput) {
+  quoteBtn.addEventListener("click", handleRandomQuoteClick);
+}

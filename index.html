@@ -1,33 +1,66 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Vinny and the Bethel Boys</title>
-
-  <link rel="stylesheet" href="./css/style.css">
-  <script src="./js/script.js" type="text/javascript" defer></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vinny — Home</title>
+  <link rel="stylesheet" href="./css/style.css" />
 </head>
-
 <body>
   <header>
-    <nav aria-label="Primary navigation">
-      <ul>
-        <li><a href="./index.html" aria-current="page">Home</a></li>
-        <li><a href="./story.html">Story</a></li>
-        <li><a href="./interactive.html">Interactive</a></li>
-      </ul>
+    <nav aria-label="Primary">
+      <a href="index.html" aria-current="page">
+        <img class="top-left-avatar" 
+        src="/assets/images/vinny-smoke-tree.jpg" alt="Vinny sitting under a tree smoking"
+        />
+        <span>Home</span>
+      </a>
+      <a href="story.html">Story</a>
+      <a href="interactive.html">Interactive</a>
     </nav>
   </header>
-  <main>
-  <h1>Vinny and the Bethel Boys</h1>
-  
-  <p>This is a site dedicated to Vinny. The most annoying person I have ever met. He is a character in my novel Bethel Boys. He's quite the interesting fellow.</p>
-</main>
-  
-  <footer class="site-footer">
-    <p>&copy; 2026 Thomas Wood &middot; Image credits and project info on the <a href="./story.html">Story</a> page.</p>
 
+  <main>
+    <section aria-labelledby="hero-heading">
+      <h1 id="hero-heading">Meet Vinny</h1>
+      <p>
+        Six-foot-seven, loudmouth, always ready with unsolicited advice
+        or an untimely interruption. Explore Vinny's story or test out his classic
+        classroom and everyday antics.
+      </p>
+      <div class="home-actions">
+        <a href="story.html" class="btn-primary">Read Vinny's Story</a>
+        <a href="interactive.html" class="btn-secondary">Open Activity Finder</a>
+        <button type="button" id="vinny-quote-button" class="btn-secondary">Random Vinny Line</button>
+      </div>
+      <p id="vinny-quote-output" aria-live="polite">
+        Click "Random Vinny Line" to hear from Vinny.
+      </p>
+    </section>
+
+    <section aria-labelledby="highlights-heading">
+      <h2 id="highlights-heading">What's Inside</h2>
+      <ul class="highlights-list">
+        <li>
+          <h3>The Story</h3>
+          <p>Catch up with Vinny and Mark over pancakes, coffee, and a big pitch in <em>Vinny and the Bethel Boys</em>.</p>
+        </li>
+        <li>
+          <h3>Interactive Finder</h3>
+          <p>Enter a nickname, filter Vinny's signature activities by title, and reset the list anytime.</p>
+        </li>
+      </ul>
+    </section>
+    <div class="home-actions">
+      <a href="story.html" class="btn-primary>"Read Vinny's Story</a>
+     
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Thomas Wood. Story &amp; Site by Thomas Wood.</p>
   </footer>
+
+  <script src="\js\script.js" defer></script>
 </body>
 </html>
