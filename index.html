@@ -7,18 +7,22 @@
   <link rel="stylesheet" href="./css/style.css" />
 </head>
 <body>
-  <header>
-    <nav aria-label="Primary">
-      <a href="index.html" aria-current="page">
-        <img class="top-left-avatar" 
-        src="assets/images/vinny-smoke-tree.jpg" alt="Vinny sitting under a tree smoking"
-        />
-        <span>Home</span>
-      </a>
-      <a href="story.html">Story</a>
-      <a href="interactive.html">Interactive</a>
-    </nav>
-  </header>
+  <header class="site-header">
+  <nav aria-label="Primary navigation" class="site-nav">
+    <a href="./index.html" class="brand-link" aria-current="page">
+      <img
+        class="top-avatar"
+        src="assets/images/vinny-smoke-tree.jpg"
+        alt="Vinny sitting under a tree smoking"
+      />
+      <span>Home</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="./story.html">Story</a></li>
+      <li><a href="./interactive.html">Interactive</a></li>
+    </ul>
+  </nav>
+</header>
 
   <main>
     <section aria-labelledby="hero-heading">
@@ -38,7 +42,25 @@
       </p>
     </section>
 
-    <section aria-labelledby="highlights-heading">
+    <section aria-labelledby="whats-inside-heading">
+  <h2 id="whats-inside-heading">What's Inside</h2>
+  <ul class="card-grid">
+    <li class="feature-card">
+      <a href="story.html" class="card-link">
+        <h3>The Story</h3>
+        <p>Catch up with Vinny and Mark over pancakes, coffee, and a big pitch in <em>Vinny and the Bethel Boys</em>.</p>
+      </a>
+    </li>
+    <li class="feature-card">
+      <a href="interactive.html" class="card-link">
+        <h3>Interactive Finder</h3>
+        <p>Enter a nickname, filter Vinny's signature activities by title, and reset the list anytime.</p>
+      </a>
+    </li>
+  </ul>
+</section>
+
+    <!-- <section aria-labelledby="highlights-heading">
       <h2 id="highlights-heading">What's Inside</h2>
       <ul class="highlights-list">
         <li>
@@ -50,7 +72,7 @@
           <p>Enter a nickname, filter Vinny's signature activities by title, and reset the list anytime.</p>
         </li>
       </ul>
-    </section>
+    </section> -->
     <div class="home-actions">
       <a href="story.html" class="btn-primary>"Read Vinny's Story</a>
      
